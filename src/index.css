@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif;
+
+  /* Paleta peruana — barro, ocre, turquesa andino, cochinilla */
+  --color-espresso: #1c120c;
+  --color-espresso-soft: #2a1c12;
+  --color-clay: #c0613a;
+  --color-clay-deep: #9d4527;
+  --color-ochre: #e0a341;
+  --color-ochre-soft: #f0c878;
+  --color-teal: #1f8a7d;
+  --color-teal-deep: #14655c;
+  --color-cochineal: #b3402f;
+  --color-cream: #f6efe2;
+  --color-cream-warm: #ece0cb;
+  --color-sand: #d8c4a0;
+  --color-ink: #25180f;
+  --color-ink-soft: #5f4a3b;
+  --color-ink-muted: #8c7762;
+
+  --color-line: rgba(37, 24, 15, 0.12);
+  --color-line-warm: rgba(246, 239, 226, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-ochre);
+  color: var(--color-espresso);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Patrón andino (greca / paso) para divisores */
+.andes-strip {
+  background-color: var(--color-espresso);
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='24' viewBox='0 0 60 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 12h12V0h12v6h12V0h12v12h12' fill='none' stroke='%23e0a341' stroke-width='2' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 60px 24px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- Efecto "video" del hero ---- */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.22) translate3d(-2.5%, -3%, 0);
+  }
+}
+.ken-burns {
+  animation: kenburns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes lightsweep {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+.light-sweep {
+  animation: lightsweep 9s ease-in-out infinite;
+}
+
+@keyframes steamrise {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-220px) scale(1.7);
+    opacity: 0;
+  }
+}
+.steam {
+  animation: steamrise var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns,
+  .light-sweep,
+  .steam {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
